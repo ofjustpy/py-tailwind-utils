@@ -1,6 +1,7 @@
 """
  from string to tailwind expression
 """
+from . import skui_tags
 from .style_tags import styTagDict
 from . import  style_values_noop as sv
 from .common import tstr
@@ -83,6 +84,11 @@ def encode_tag(tag, terminal=False):
 
     if tag in _tw_color_list:
         return get_color_instance(tag), color_value_decoder
+
+    # Keep terminal names such as "primary" in "p-primary" as scalar values.
+    if not terminal and tag in skui_tags._skui_color_list:
+        return getattr(skui_tags, tag), color_value_decoder
+
     try:
         value = int(tag)
         return value, None
